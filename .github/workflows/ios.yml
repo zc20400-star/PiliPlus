@@ -36,6 +36,11 @@ jobs:
 
       - name: Build iOS
         run: |
+          if ls -d /Applications/Xcode_26*.app >/dev/null 2>&1; then
+            sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)/Contents/Developer"
+          else
+            find "$PUB_CACHE/hosted/pub.dev" -name "PathMonitorConnectivityProvider.swift" -exec sed -i '' 's/path\.isUltraConstrained/false/g' {} +
+          fi
           flutter build ios --release --no-codesign --dart-define-from-file=pili_release.json --no-pub
           ln -sf ./build/ios/iphoneos Payload
           # make AltSign happy...
