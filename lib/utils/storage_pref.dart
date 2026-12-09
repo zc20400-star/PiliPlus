@@ -191,6 +191,11 @@ abstract final class Pref {
   static double get recommendCardWidth =>
       _setting.get(SettingBoxKey.recommendCardWidth, defaultValue: 240.0);
 
+  static double get landscapeSidePanelRatio => _setting.get(
+    SettingBoxKey.landscapeSidePanelRatio,
+    defaultValue: 0.4,
+  );
+
   static UpPanelPosition get upPanelPosition =>
       UpPanelPosition.values[_setting.get(
         SettingBoxKey.upPanelPosition,

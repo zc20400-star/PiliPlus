@@ -175,6 +175,13 @@ List<SettingsModel> get styleSettings => [
         '当前: 主页${Pref.recommendCardWidth.toInt()}dp 其他${Pref.smallCardWidth.toInt()}dp，屏幕宽度:${MediaQuery.widthOf(Get.context!).toPrecision(2)}dp。宽度越小列数越多。',
     onTap: _showCardWidthDialog,
   ),
+  NormalModel(
+    leading: const Icon(Icons.view_sidebar_outlined),
+    title: '横屏播放页右侧栏宽度',
+    getSubtitle: () =>
+        '当前: ${(Pref.landscapeSidePanelRatio * 100).round()}%（范围 30%~50%，默认 40%，即时生效）',
+    onTap: _showLandscapeSidePanelRatioDialog,
+  ),
   const SwitchModel(
     title: '播放页移除安全边距',
     leading: Icon(Icons.fit_screen_outlined),
@@ -735,6 +742,35 @@ Future<void> _showCardWidthDialog(
       SettingBoxKey.smallCardWidth: res.$2,
     });
     SmartDialog.showToast('重启生效');
+    setState();
+  }
+}
+
+Future<void> _showLandscapeSidePanelRatioDialog(
+  BuildContext context,
+  VoidCallback setState,
+) async {
+  final res = await showDialog<double>(
+    context: context,
+    builder: (context) => SliderDialog(
+      title: const Text('横屏播放页右侧栏宽度（默认40%）'),
+      value: (Pref.landscapeSidePanelRatio * 100)
+          .roundToDouble()
+          .clamp(30.0, 50.0)
+          .toDouble(),
+      min: 30,
+      max: 50,
+      divisions: 20,
+      suffix: '%',
+      precise: 0,
+    ),
+  );
+  if (res != null) {
+    await GStorage.setting.put(
+      SettingBoxKey.landscapeSidePanelRatio,
+      res / 100.0,
+    );
+    SmartDialog.showToast('设置成功');
     setState();
   }
 }
